@@ -69,6 +69,12 @@
       "dependencyDashboardApproval": true
     },
     {
+      "description": "Skip the three historical ha-danfoss tags that were published with incorrect major versions",
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["soundvibe/ha-danfoss"],
+      "allowedVersions": "!/^v?(1[.]0[.]1|2[.]0[.]5|4[.]0[.]3)$/"
+    },
+    {
       "description": "Compare SearXNG release dates without treating commit hashes as image variants",
       "matchDatasources": [
         "docker"
