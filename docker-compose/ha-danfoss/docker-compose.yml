@@ -17,7 +17,7 @@ services:
       retries: 5
 
   danfoss:
-    image: eclipse-temurin:21.0.13.1_2-jre-noble@sha256:5112224de7021c323cbd1ba750c49c4366525aaa91d0b24ce8fe8708f78e4600
+    image: eclipse-temurin:25.0.5.1_2-jre-noble@sha256:e7c82c0971967388515e64f063e4dd5a162c5250991ba514a3f33d2146037185
     restart: unless-stopped
     depends_on:
       mqtt:
