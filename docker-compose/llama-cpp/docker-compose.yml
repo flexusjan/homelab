@@ -1,6 +1,6 @@
 services:
   llm-server:
-    image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b12888@sha256:7c03885f657cc7a4bdf0202f57fde8d5419ab3f1ce409a3a2d631cd689778660
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b12973@sha256:625192eab33973e92002f7c3ac45b6b0887d250f18cba1541664802330087ad9
     restart: unless-stopped
     ports:
       - "9001:8080"
@@ -18,36 +18,43 @@ services:
       - GGML_VK_VISIBLE_DEVICES=0
       - HF_TOKEN=${HF_TOKEN:-}
     command:
+      # llama.cpp downloads both GGUF shards from the first split URL.
       - "--model-url"
-      - "https://huggingface.co/saidutta69/LFM3-VL-2B-heretic/resolve/f4cf2cfb5b1289ca4ca10c6c71eb17d147c8c795/LFM3-VL-2B-heretic-Q6_K.gguf"
+      - "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf"
       - "--mmproj-url"
-      - "https://huggingface.co/saidutta69/LFM3-VL-2B-heretic/resolve/f4cf2cfb5b1289ca4ca10c6c71eb17d147c8c795/LFM3-VL-2B-heretic-mmproj-F16.gguf"
+      - "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/85a51187d937d87d799be9a10fa30732ee31432c/mmproj-BF16.gguf"
+      # Read N-gram rows on demand from the disk-backed model cache.
+      - "--load-mode"
+      - "mmap"
+      - "--lazy-mode"
+      - "on"
+      - "--override-tensor"
+      - "per_layer_token_embd=CPU"
       - "--ctx-size"
       - "16384"
       - "--cache-ram"
       - "0"
-      - "--n-gpu-layers"
-      - "all"
-      - "--threads"
-      - "8"
       - "--parallel"
       - "1"
+      - "--spec-type"
+      - "draft-mtp"
+      - "--spec-draft-n-max"
+      - "2"
+      - "--reasoning-effort"
+      - "high"
       - "--temp"
-      - "-0.5"
-      - "--top-k"
-      - "50"
-      - "--top-p"
       - "1.0"
+      - "--top-k"
+      - "20"
+      - "--top-p"
+      - "0.95"
       - "--min-p"
       - "0.0"
+      - "--presence-penalty"
+      - "0.0"
       - "--repeat-penalty"
-      - "1.1"
+      - "1.0"
       - "--metrics"
-      - "--reasoning"
-      - "on"
-      - "--no-reasoning-preserve"
-      - "--reasoning-budget"
-      - "1024"
 
 volumes:
   llm_cache:
