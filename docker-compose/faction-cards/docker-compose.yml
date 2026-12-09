@@ -1,0 +1,7 @@
+services:
+  faction-cards:
+    image: faction-cards:2026-12-10
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
