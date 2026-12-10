@@ -38,6 +38,18 @@ class ImageChecks(unittest.TestCase):
 
 
 class ComposeChecks(unittest.TestCase):
+    def test_only_local_faction_cards_skips_registry_validation(self):
+        image = "faction-cards:2026-12-10"
+        path = "docker-compose/faction-cards/docker-compose.yml"
+        config = {"services": {
+            "local": {"image": image, "pull_policy": "never"},
+            "remote": {"image": image},
+            "other": {"image": IMAGE, "pull_policy": "never"},
+        }}
+        with patch.object(checks, "command", side_effect=[path + "\0", json.dumps(config)]):
+            images = checks.compose_images(Path("."))
+        self.assertEqual(images, {image: [f"{path}: remote"], IMAGE: [f"{path}: other"]})
+
     def test_unknown_dependency_is_rejected_even_if_compose_renders_it(self):
         config = {"services": {"app": {"image": IMAGE, "depends_on": {"missing": {"required": True}}}}}
         with patch.object(checks, "command", side_effect=[

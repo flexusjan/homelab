@@ -75,6 +75,9 @@ def compose_images(root):
                     source = mount.get("source")
                     if mount.get("type") == "volume" and source and source not in config.get("volumes", {}):
                         raise ValidationError(f"{name}: unknown volume {source!r}.")
+                if service.get("pull_policy") == "never" and image.partition(":")[0] == "faction-cards":
+                    print(f"Skipping registry check for local image: {image}", flush=True)
+                    continue
                 images.setdefault(image, []).append(f"{path}: {name}")
             print(f"OK Compose: {path}", flush=True)
         except (ValidationError, ValueError, TypeError) as exc:
