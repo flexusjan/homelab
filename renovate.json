@@ -37,6 +37,13 @@
       ]
     },
     {
+      "description": "Skip registry lookups for the locally built faction-cards image",
+      "matchDatasources": ["docker"],
+      "matchFileNames": ["docker-compose/faction-cards/docker-compose.yml"],
+      "matchPackageNames": ["faction-cards"],
+      "enabled": false
+    },
+    {
       "description": "Disable major updates for PostgreSQL Docker images",
       "matchDatasources": [
         "docker"
