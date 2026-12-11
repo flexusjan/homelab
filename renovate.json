@@ -4,7 +4,9 @@
     "config:recommended",
     "docker:pinDigests"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "prConcurrentLimit": 5,
   "platformAutomerge": false,
   "separateMinorPatch": true,
