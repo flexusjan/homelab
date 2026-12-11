@@ -1,6 +1,6 @@
 services:
   llm-server:
-    image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b12973@sha256:625192eab33973e92002f7c3ac45b6b0887d250f18cba1541664802330087ad9
+    image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13186@sha256:0f0000123b6eb05945e00759b07f89f245b6b20395e60b3bd919267d2440d416
     restart: unless-stopped
     ports:
       - "9001:8080"
