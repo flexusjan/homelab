@@ -74,7 +74,7 @@ services:
       - valkey-data:/data
 
   searxng:
-    image: docker.io/searxng/searxng:2026.12.11-810901eb5@sha256:67af0a37a3c4e391971a4926940070a1716b28100922ca4275e759d650391c9e
+    image: docker.io/searxng/searxng:2026.12.12-782b59810@sha256:d48dcf140e2ab93a253f4ecf68dde0eff4b358e7ca411b255827a5b3063b3fb2
     container_name: searxng-core
     restart: unless-stopped
     depends_on:
